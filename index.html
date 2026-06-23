@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dar es mejor</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+  <div class="hero">
+    <div class="hero-icon">❤️</div>
+    <h1>Dar es mejor</h1>
+    <p id="hero-sub">Conectá lo que ya no usás con quien lo necesita</p>
+  </div>
+
+  <!-- AUTH SCREEN -->
+  <div id="auth-screen" style="padding:1.5rem 0;">
+    <div class="auth-wrap">
+      <div class="auth-toggle">
+        <div class="tab active" id="btn-login" onclick="toggleAuth('login')">Ingresar</div>
+        <div class="tab" id="btn-register" onclick="toggleAuth('register')">Registrarse</div>
+      </div>
+      <div class="card">
+        <div id="auth-login">
+          <label>Email</label>
+          <input type="email" id="login-email" placeholder="tu@email.com">
+          <label>Contraseña</label>
+          <input type="password" id="login-pass" placeholder="••••••••">
+          <button class="btn btn-primary btn-block" onclick="doLogin()">Ingresar</button>
+          <div style="text-align:center;margin-top:10px;font-size:13px;color:#666;">
+            ¿No tenés cuenta? <span style="color:#993556;cursor:pointer;" onclick="toggleAuth('register')">Registrate gratis</span>
+          </div>
+        </div>
+        <div id="auth-register" style="display:none;">
+          <label>Nombre completo</label>
+          <input type="text" id="reg-nombre" placeholder="Ej: María González">
+          <label>Localidad</label>
+          <input type="text" id="reg-lugar" placeholder="Ej: Rosario, Santa Fe">
+          <label>WhatsApp (para contacto)</label>
+          <input type="text" id="reg-wapp" placeholder="Ej: +54 341 555-0000">
+          <label>Email</label>
+          <input type="email" id="reg-email" placeholder="tu@email.com">
+          <label>Contraseña</label>
+          <input type="password" id="reg-pass" placeholder="Mínimo 6 caracteres">
+          <button class="btn btn-primary btn-block" onclick="doRegister()">Crear cuenta</button>
+        </div>
+      </div>
+      <div style="font-size:12px;color:#666;text-align:center;margin-top:8px;">
+        Base de datos compartida · Todos ven las mismas donaciones
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APP -->
+  <div id="main-app" style="display:none;">
+    <div class="tabs">
+      <div class="tab active" onclick="showTab('explorar', this)">🔍 Explorar</div>
+      <div class="tab" onclick="showTab('donar', this)">🎁 Donar</div>
+      <div class="tab" onclick="showTab('notifs', this)">🔔 Avisos <span class="notif-dot" id="notif-dot"></span></div>
+      <div class="tab" onclick="showTab('perfil', this)">👤 Perfil</div>
+    </div>
+
+    <div class="section active" id="tab-explorar">
+      <div class="stats-grid">
+        <div class="stat"><div class="stat-num" id="stat-don">0</div><div class="stat-label">donaciones</div></div>
+        <div class="stat"><div class="stat-num" id="stat-per">0</div><div class="stat-label">personas</div></div>
+        <div class="stat"><div class="stat-num" id="stat-loc">0</div><div class="stat-label">localidades</div></div>
+      </div>
+      <div class="search-wrap">
+        <input type="text" id="search-input" placeholder="Buscar: ropa, muebles, libros..." oninput="renderItems()">
+      </div>
+      <div class="filter-bar">
+        <div class="filter-chip active" data-cat="todos" onclick="setFilter(this)">Todos</div>
+        <div class="filter-chip" data-cat="Ropa" onclick="setFilter(this)">Ropa</div>
+        <div class="filter-chip" data-cat="Electrónica" onclick="setFilter(this)">Electrónica</div>
+        <div class="filter-chip" data-cat="Muebles" onclick="setFilter(this)">Muebles</div>
+        <div class="filter-chip" data-cat="Libros" onclick="setFilter(this)">Libros</div>
+        <div class="filter-chip" data-cat="Juguetes" onclick="setFilter(this)">Juguetes</div>
+        <div class="filter-chip" data-cat="Otro" onclick="setFilter(this)">Otro</div>
+      </div>
+      <div id="items-list"></div>
+    </div>
+
+    <div class="section" id="tab-donar">
+      <div class="card">
+        <div style="font-size:15px;font-weight:600;margin-bottom:4px;">🎁 ¿Qué querés donar?</div>
+        <div style="font-size:13px;color:#666;margin-bottom:1rem;">Tu publicación queda visible para toda la comunidad al instante.</div>
+        <label>¿Qué donás?</label>
+        <input type="text" id="don-titulo" placeholder="Ej: Silla de escritorio">
+        <div class="row2">
+          <div><label>Categoría</label>
+            <select id="don-cat">
+              <option>Ropa</option><option>Electrónica</option><option>Muebles</option>
+              <option>Libros</option><option>Juguetes</option><option>Otro</option>
+            </select>
+          </div>
+          <div><label>Estado</label>
+            <select id="don-estado">
+              <option>Como nuevo</option><option>Muy bueno</option><option>Bueno</option><option>Regular</option>
+            </select>
+          </div>
+        </div>
+        <label>Descripción (opcional)</label>
+        <textarea id="don-desc" placeholder="Color, tamaño, por qué lo donás..."></textarea>
+        <label>¿Es urgente?</label>
+        <select id="don-urgente">
+          <option value="no">No, me puedo tomar el tiempo</option>
+          <option value="si">Sí, lo necesito dar pronto</option>
+        </select>
+        <button class="btn btn-primary btn-block" onclick="publicarDonacion()">Publicar donación</button>
+      </div>
+    </div>
+
+    <div class="section" id="tab-notifs">
+      <div class="card">
+        <div style="font-size:15px;font-weight:600;margin-bottom:12px;">🔔 Tus avisos</div>
+        <div id="notifs-list"></div>
+      </div>
+    </div>
+
+    <div class="section" id="tab-perfil">
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:1.25rem;">
+          <div class="profile-avatar-big" id="perfil-avatar">?</div>
+          <div>
+            <div style="font-size:16px;font-weight:600;" id="perfil-nombre-display">—</div>
+            <div style="font-size:13px;color:#666;" id="perfil-lugar-display"></div>
+            <div style="font-size:13px;color:#25D366;margin-top:2px;" id="perfil-wapp-display"></div>
+          </div>
+        </div>
+        <label>WhatsApp</label>
+        <input type="text" id="p-wapp" placeholder="+54 341 555-0000">
+        <label>Localidad</label>
+        <input type="text" id="p-lugar" placeholder="Tu ciudad">
+        <button class="btn btn-primary btn-block" onclick="actualizarPerfil()">Actualizar perfil</button>
+        <button class="btn btn-block" style="margin-top:8px;" onclick="doLogout()">Cerrar sesión</button>
+      </div>
+      <div class="section-title">Mis donaciones activas</div>
+      <div id="mis-donaciones"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
